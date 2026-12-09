@@ -75,7 +75,7 @@
     "eslint-config-next": "16.1.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
-    "openapi-typescript-codegen": "^0.30.0",
+    "openapi-typescript-codegen": "^0.31.0",
     "prettier": "^3.8.1",
     "typescript": "^5"
   },
