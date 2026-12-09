@@ -29,7 +29,7 @@
     "@ban-team/validateur-bal": "^3.5.5",
     "@mapbox/mapbox-gl-draw": "^1.5.1",
     "@next/bundle-analyzer": "^16.1.1",
-    "@sentry/nextjs": "^10.33.0",
+    "@sentry/nextjs": "^10.78.0",
     "@turf/bbox": "^7.3.1",
     "@turf/buffer": "^7.3.1",
     "@turf/center": "^7.3.1",

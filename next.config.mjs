@@ -1,4 +1,4 @@
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import _withBundleAnalyzer from "@next/bundle-analyzer";
 
 const ADRESSE_URL =
