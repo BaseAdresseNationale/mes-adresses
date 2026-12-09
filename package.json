@@ -27,7 +27,7 @@
   "dependencies": {
     "@ban-team/shared-data": "^1.4.3",
     "@ban-team/validateur-bal": "^3.5.5",
-    "@mapbox/mapbox-gl-draw": "^1.5.1",
+    "@mapbox/mapbox-gl-draw": "^1.5.2",
     "@next/bundle-analyzer": "^16.1.1",
     "@sentry/nextjs": "^10.78.0",
     "@turf/bbox": "^7.3.1",
