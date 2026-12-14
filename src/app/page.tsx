@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { Pane, Spinner } from "evergreen-ui";
 import Footer from "@/components/footer";
-
+// TEST
 const CSRUserBasesLocales = dynamic(
   () => import("../components/user-bases-locales"),
   {
