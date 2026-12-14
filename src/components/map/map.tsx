@@ -353,6 +353,11 @@ function Map({
         const camera = map.cameraForBounds(bounds as LngLatBoundsLike, {
           padding: 100,
         });
+        // La carte est trop petite pour contenir l'emprise avec le padding
+        if (!camera) {
+          return;
+        }
+
         setViewport((viewport: ViewState) => ({
           ...viewport,
           bearing: camera.bearing,

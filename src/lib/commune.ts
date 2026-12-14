@@ -18,13 +18,19 @@ export async function getCommuneWithBBox(
     const communeApiGeo = await ApiGeoService.getCommune(baseLocale.commune, {
       fields: "contour",
     });
-    if (communeApiGeo.contour) {
+    if (communeApiGeo?.contour) {
       commune.bbox = bbox(communeApiGeo.contour);
       commune.contour = communeApiGeo.contour;
     }
-  } catch {
-    if (voies.length > 0) {
-      const bboxs = voies.map(({ bbox }) => bbox);
+  } catch (error) {
+    console.error("Error fetching commune contour:", error);
+  }
+
+  // Sans contour (geo.api en erreur), on se rabat sur l'emprise des voies.
+  // La bbox d'une voie sans numéro positionné est null.
+  if (!commune.bbox) {
+    const bboxs = voies.map(({ bbox }) => bbox).filter(Boolean);
+    if (bboxs.length > 0) {
       commune.bbox = [
         Math.min(...bboxs.map((b) => b[0])),
         Math.min(...bboxs.map((b) => b[1])),

@@ -32,18 +32,35 @@ function useBounds(
     [map]
   );
 
+  // Sans bbox (élément non chargé ou sans position), on conserve l'emprise courante
+  const setBoundsForItem = useCallback(
+    (item) => {
+      const itemBbox = bboxForItem(item);
+      if (itemBbox) {
+        setBounds(itemBbox);
+      }
+    },
+    [bboxForItem]
+  );
+
   useEffect(() => {
     if (!map) {
       return;
     }
 
     if (editingItem) {
-      setBounds(bboxForItem(editingItem));
+      setBoundsForItem(editingItem);
     } else if (!wasCenteredOnCommuneOnce) {
       setBounds(commune.bbox);
       setWasCenteredOnCommuneOnce(true);
     }
-  }, [editingItem, wasCenteredOnCommuneOnce, map, bboxForItem, commune.bbox]);
+  }, [
+    editingItem,
+    wasCenteredOnCommuneOnce,
+    map,
+    setBoundsForItem,
+    commune.bbox,
+  ]);
 
   useEffect(() => {
     const idVoie = params.idVoie;
@@ -54,11 +71,11 @@ function useBounds(
     }
 
     if (idVoie) {
-      setBounds(bboxForItem(voie));
+      setBoundsForItem(voie);
     } else if (idToponyme) {
-      setBounds(bboxForItem(toponyme));
+      setBoundsForItem(toponyme);
     }
-  }, [params, voie, toponyme, map, bboxForItem]);
+  }, [params, voie, toponyme, map, setBoundsForItem]);
 
   return bounds;
 }
